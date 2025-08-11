@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenBench | LLM Data Exploration Benchmark</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="theme-switcher">
+        <button id="themeToggle">
+            <i class="fas fa-moon"></i>
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+    
+    <nav class="navbar">
+        <div class="container">
+            <a href="#home" class="logo">
+                <span class="logo-icon">⟁</span>
+                <span>OpenBench</span>
+            </a>
+            <div class="nav-links">
+                <a href="#tasks">Tasks</a>
+                <a href="#docs">Docs</a>
+                <a href="#leaderboard">Leaderboard</a>
+                <a href="#about">About</a>
+                <button class="cta-button">Get Started</button>
+            </div>
+            <button class="mobile-menu-button">
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Measure <span class="highlight">LLM</span> Data Exploration</h1>
+                    <p class="subtitle">An open-source benchmark for evaluating how effectively large language models explore and reason about complex data structures</p>
+                    <div class="hero-buttons">
+                        <a href="#leaderboard" class="primary-button">
+                            View Leaderboard
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="#docs" class="secondary-button">
+                            Read Documentation
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="visual-grid">
+                        <div class="grid-item"></div>
+                        <div class="grid-item"></div>
+                        <div class="grid-item"></div>
+                        <div class="grid-item"></div>
+                        <div class="grid-item active"></div>
+                        <div class="grid-item"></div>
+                        <div class="grid-item"></div>
+                        <div class="grid-item"></div>
+                        <div class="grid-item"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tasks" class="tasks-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Benchmark Tasks</h2>
+                    <p class="section-subtitle">Four core dimensions of evaluation</p>
+                </div>
+                <div class="task-grid">
+                    <div class="task-card">
+                        <div class="task-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Data Comprehension</h3>
+                        <p>Evaluate models' ability to understand and summarize complex datasets with multiple variables</p>
+                        <div class="task-footer">
+                            <span class="task-metric">
+                                <i class="fas fa-chart-bar"></i>
+                                Precision scoring
+                            </span>
+                        </div>
+                    </div>
+                    <div class="task-card">
+                        <div class="task-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <h3>Pattern Discovery</h3>
+                        <p>Test identification of hidden patterns, correlations and anomalies in unstructured data</p>
+                        <div class="task-footer">
+                            <span class="task-metric">
+                                <i class="fas fa-bolt"></i>
+                                Novelty scoring
+                            </span>
+                        </div>
+                    </div>
+                    <div class="task-card">
+                        <div class="task-icon">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <h3>Reasoning Chains</h3>
+                        <p>Measure multi-step reasoning capabilities through complex data dependencies</p>
+                        <div class="task-footer">
+                            <span class="task-metric">
+                                <i class="fas fa-sitemap"></i>
+                                Depth scoring
+                            </span>
+                        </div>
+                    </div>
+                    <div class="task-card">
+                        <div class="task-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Trend Analysis</h3>
+                        <p>Assess prediction and forecasting abilities from temporal data sequences</p>
+                        <div class="task-footer">
+                            <span class="task-metric">
+                                <i class="fas fa-arrow-trend-up"></i>
+                                Accuracy scoring
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="docs" class="docs-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Documentation</h2>
+                    <p class="section-subtitle">Implementation guides and specifications</p>
+                </div>
+                <div class="docs-tabs">
+                    <div class="tabs-header">
+                        <button class="tab-button active" data-tab="getting-started">Getting Started</button>
+                        <button class="tab-button" data-tab="evaluation">Evaluation</button>
+                        <button class="tab-button" data-tab="submission">Submission</button>
+                    </div>
+                    <div class="tabs-content">
+                        <div class="tab-pane active" id="getting-started">
+                            <h3>Quick Setup</h3>
+                            <p>Begin benchmarking your models in three simple steps:</p>
+                            <div class="steps">
+                                <div class="step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Install Package</h4>
+                                        <pre><code>pip install openbench</code></pre>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Configure Environment</h4>
+                                        <pre><code>openbench init --key YOUR_API_KEY</code></pre>
+                                    </div>
+                                </div>
+                                <div class="step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Run Evaluation</h4>
+                                        <pre><code>openbench evaluate --model your_model</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="evaluation">
+                            <h3>Evaluation Metrics</h3>
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-bullseye"></i>
+                                    </div>
+                                    <h4>Accuracy</h4>
+                                    <p>Factual correctness of model outputs against ground truth</p>
+                                    <div class="metric-value">Weight: 40%</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <h4>Insightfulness</h4>
+                                    <p>Novelty and depth of observations beyond surface-level</p>
+                                    <div class="metric-value">Weight: 30%</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-link"></i>
+                                    </div>
+                                    <h4>Coherence</h4>
+                                    <p>Logical flow and organization of analysis</p>
+                                    <div class="metric-value">Weight: 20%</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <h4>Efficiency</h4>
+                                    <p>Computational resources required per insight</p>
+                                    <div class="metric-value">Weight: 10%</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="submission">
+                            <h3>Submission Process</h3>
+                            <p>Submit your model for official ranking on the leaderboard:</p>
+                            <ol class="submission-steps">
+                                <li>Prepare your model in ONNX or PyTorch format</li>
+                                <li>Create a metadata file describing your architecture</li>
+                                <li>Run the verification tests locally</li>
+                                <li>Upload via our API or web interface</li>
+                                <li>Receive evaluation results within 24-48 hours</li>
+                            </ol>
+                            <div class="code-block">
+                                <div class="code-header">
+                                    <span>Example Submission</span>
+                                    <button class="copy-button">
+                                        <i class="far fa-copy"></i>
+                                    </button>
+                                </div>
+                                <pre><code>openbench submit \
+  --model ./model.onnx \
+  --metadata ./meta.json \
+  --contact team@yourdomain.com</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="leaderboard" class="leaderboard-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Model Leaderboard</h2>
+                    <p class="section-subtitle">Current rankings updated hourly</p>
+                </div>
+                <div class="leaderboard-controls">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search models...">
+                    </div>
+                    <div class="filter-group">
+                        <select>
+                            <option>All Tasks</option>
+                            <option>Comprehension</option>
+                            <option>Patterns</option>
+                            <option>Reasoning</option>
+                            <option>Trends</option>
+                        </select>
+                        <select>
+                            <option>All Architectures</option>
+                            <option>Transformer</option>
+                            <option>RNN</option>
+                            <option>Diffusion</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="leaderboard-table">
+                    <div class="table-header">
+                        <div class="rank">#</div>
+                        <div class="model">Model</div>
+                        <div class="score">Score</div>
+                        <div class="task-scores">
+                            <span class="task-pill">Comp</span>
+                            <span class="task-pill">Patt</span>
+                            <span class="task-pill">Reas</span>
+                            <span class="task-pill">Trend</span>
+                        </div>
+                        <div class="details">Details</div>
+                    </div>
+                    <div class="table-row">
+                        <div class="rank">1</div>
+                        <div class="model">
+                            <div class="model-name">DataExplorer-7B</div>
+                            <div class="model-meta">Anthropic • 2025-03</div>
+                        </div>
+                        <div class="score">
+                            <div class="score-value">92.4</div>
+                            <div class="score-change up">
+                                <i class="fas fa-caret-up"></i> 1.2
+                            </div>
+                        </div>
+                        <div class="task-scores">
+                            <span class="task-pill">94.1</span>
+                            <span class="task-pill">91.3</span>
+                            <span class="task-pill">90.8</span>
+                            <span class="task-pill">93.5</span>
+                        </div>
+                        <div class="details">
+                            <button class="details-button">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="rank">2</div>
+                        <div class="model">
+                            <div class="model-name">NeuroAnalyst-13B</div>
+                            <div class="model-meta">OpenAI • 2025-01</div>
+                        </div>
+                        <div class="score">
+                            <div class="score-value">89.7</div>
+                            <div class="score-change down">
+                                <i class="fas fa-caret-down"></i> 0.8
+                            </div>
+                        </div>
+                        <div class="task-scores">
+                            <span class="task-pill">88.2</span>
+                            <span class="task-pill">90.5</span>
+                            <span class="task-pill">91.1</span>
+                            <span class="task-pill">88.9</span>
+                        </div>
+                        <div class="details">
+                            <button class="details-button">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-row">
+                        <div class="rank">3</div>
+                        <div class="model">
+                            <div class="model-name">OmniReason-70B</div>
+                            <div class="model-meta">Google • 2024-11</div>
+                        </div>
+                        <div class="score">
+                            <div class="score-value">87.2</div>
+                            <div class="score-change up">
+                                <i class="fas fa-caret-up"></i> 0.3
+                            </div>
+                        </div>
+                        <div class="task-scores">
+                            <span class="task-pill">86.5</span>
+                            <span class="task-pill">88.9</span>
+                            <span class="task-pill">85.4</span>
+                            <span class="task-pill">88.1</span>
+                        </div>
+                        <div class="details">
+                            <button class="details-button">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <button class="view-all-button">
+                    View Full Leaderboard
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>About OpenBench</h2>
+                        <p class="about-description">OpenBench is an open-source initiative to establish standardized evaluation metrics for assessing how effectively large language models can explore, analyze, and reason about complex datasets.</p>
+                        <div class="about-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">4.8k+</div>
+                                <div class="stat-label">Model Evaluations</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">120+</div>
+                                <div class="stat-label">Research Papers</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">22</div>
+                                <div class="stat-label">Dataset Domains</div>
+                            </div>
+                        </div>
+                        <div class="about-links">
+                            <a href="#" class="github-button">
+                                <i class="fab fa-github"></i>
+                                GitHub
+                            </a>
+                            <a href="#" class="paper-button">
+                                <i class="fas fa-file-alt"></i>
+                                White Paper
+                            </a>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="image-container">
+                            <div class="floating-element"></div>
+                            <div class="floating-element"></div>
+                            <div class="floating-element"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⟁</span>
+                        <span>OpenBench</span>
+                    </div>
+                    <p class="footer-description">Standardized evaluation for LLM data exploration capabilities</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Benchmark</h4>
+                        <a href="#tasks">Tasks</a>
+                        <a href="#docs">Documentation</a>
+                        <a href="#leaderboard">Leaderboard</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Community</h4>
+                        <a href="#">GitHub</a>
+                        <a href="#">Discord</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                    <div class="link-group">
+                        <h4>Legal</h4>
+                        <a href="#">Terms</a>
+                        <a href="#">Privacy</a>
+                        <a href="#">License</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copyright">© 2025 OpenBench. All rights reserved.</div>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
